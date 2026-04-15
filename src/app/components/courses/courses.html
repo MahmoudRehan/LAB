@@ -1,0 +1,32 @@
+<div class="container mt-4">
+  <h2>Courses</h2>
+<p>{{ courses.length }}</p>
+  <button class="btn btn-success mb-3" [routerLink]="['/add-course']">
+    + Add Course
+  </button>
+
+  <table class="table table-bordered text-center align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let c of courses">
+        <td>{{ c.id }}</td>
+        <td>{{ c.name }}</td>
+        <td>
+          <button class="btn btn-warning btn-sm me-1" [routerLink]="['/edit-course', c.id]">
+            Edit
+          </button>
+          <button class="btn btn-danger btn-sm" (click)="deleteCourse(c.id)">
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

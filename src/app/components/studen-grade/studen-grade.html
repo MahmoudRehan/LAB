@@ -1,0 +1,30 @@
+<div class="container mt-4">
+
+    <h2 class="mb-4 text-center">
+        Grades for {{ studentName }}
+    </h2>
+    <table class="table table-bordered text-center">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Course</th>
+                <th>Grade</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr *ngFor="let g of grades">
+                <td>{{ g.courseName }}</td>
+                <td>{{ g.grade }}</td>
+                <td>
+                    <button class="btn btn-sm btn-warning" (click)="goToEditGrades(studentId)">
+                        Edit Grades
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+
+    </table>
+
+</div>

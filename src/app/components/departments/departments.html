@@ -1,0 +1,41 @@
+<div class="container mt-4">
+
+    <h2>Departments</h2>
+
+    <button class="btn btn-success mb-3" [routerLink]="['/add-department']">
+        + Add Department
+    </button>
+
+    <div *ngIf="errorMessage" class="alert alert-danger py-2">
+        {{ errorMessage }}
+    </div>
+
+    <table class="table table-bordered text-center">
+
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr *ngFor="let d of departments">
+                <td>{{ d.deptId }}</td>
+                <td>{{ d.deptName }}</td>
+                <td>
+                    <button class="btn btn-warning btn-sm me-1" [routerLink]="['/edit-department', d.deptId]">
+                        Edit
+                    </button>
+
+                    <button class="btn btn-danger btn-sm" (click)="deleteDepartment(d.deptId)">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+
+    </table>
+
+</div>

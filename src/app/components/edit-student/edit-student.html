@@ -1,0 +1,20 @@
+<div class="container mt-4">
+
+  <h3>Edit Student</h3>
+
+  <input [(ngModel)]="student.firstName" class="form-control mb-2" placeholder="First Name" />
+  <input [(ngModel)]="student.lastName" class="form-control mb-2" placeholder="Last Name" />
+  <input [(ngModel)]="student.address" class="form-control mb-2" placeholder="Address" />
+  <input [(ngModel)]="student.age" type="number" class="form-control mb-2" placeholder="Age" />
+<select [(ngModel)]="student.departmentId" class="form-control mb-2">
+  <option *ngFor="let d of departments" [ngValue]="d.deptId">
+    {{ d.deptName }}
+  </option>
+</select>
+  <div *ngIf="errorMessage" class="alert alert-danger py-2">
+    {{ errorMessage }}
+  </div>
+
+  <button class="btn btn-success" type="button" [disabled]="isSaving" (click)="save()">Save</button>
+
+</div>

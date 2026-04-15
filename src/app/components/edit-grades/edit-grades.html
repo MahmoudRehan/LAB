@@ -1,0 +1,32 @@
+<div class="container mt-4">
+
+  <h3>Edit Grades</h3>
+
+  <table class="table table-bordered text-center">
+
+    <thead class="table-dark">
+      <tr>
+        <th>Course</th>
+        <th>Grade</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let g of grades">
+        <td>{{ g.courseName }}</td>
+
+        <td>
+          <input type="number"
+                 [(ngModel)]="g.grade"
+                 class="form-control" />
+        </td>
+      </tr>
+    </tbody>
+
+  </table>
+
+  <button class="btn btn-success mt-3" (click)="saveGrades()">
+    Save
+  </button>
+
+</div>

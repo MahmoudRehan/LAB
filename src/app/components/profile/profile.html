@@ -1,0 +1,38 @@
+<div class="container mt-4" style="max-width: 700px;">
+  <h2>My Profile</h2>
+
+  <div *ngIf="isLoading" class="alert alert-info py-2">Loading profile...</div>
+  <div *ngIf="errorMessage" class="alert alert-danger py-2">{{ errorMessage }}</div>
+  <div *ngIf="successMessage" class="alert alert-success py-2">{{ successMessage }}</div>
+
+  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <input class="form-control" [value]="profile.email" readonly />
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label">First Name</label>
+      <input class="form-control" [(ngModel)]="profile.firstName" />
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label class="form-label">Last Name</label>
+      <input class="form-control" [(ngModel)]="profile.lastName" />
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Username</label>
+    <input class="form-control" [(ngModel)]="profile.userName" />
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Age</label>
+    <input type="number" class="form-control" [(ngModel)]="profile.age" />
+  </div>
+
+  <button class="btn btn-primary" type="button" [disabled]="isSaving" (click)="save()">
+    Save Changes
+  </button>
+</div>

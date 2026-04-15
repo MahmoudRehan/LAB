@@ -1,0 +1,70 @@
+<div class="container mt-4">
+
+    <h2 class="mb-4 text-center">Students</h2>
+    <div class="mb-3 text-end">
+        <button class="btn btn-success" (click)="goToAddStudent()">
+            + Add Student
+        </button>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover table-striped text-center align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Address</th>
+                    <th>Department</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let s of students; let i = index">
+                    <td>{{ i + 1 }}</td>
+
+                    <td class="fw-bold">
+                        {{ s.firstName }} {{ s.lastName }}
+                    </td>
+
+                    <td>
+                        <span class="fw-bold">
+                            {{ s.age }}
+                        </span>
+                    </td>
+
+                    <td>{{ s.address }}</td>
+
+                    <td>
+                        <span class="badge" [ngClass]="{
+                'bg-primary': s.departmentName === 'PD',
+                'bg-success': s.departmentName === 'AI',
+                'bg-warning text-dark': s.departmentName === 'OS'
+              }">
+                            {{ s.departmentName }}
+                        </span>
+                    </td>
+
+                   
+
+                    <td>
+                        <button class="btn btn-sm btn-info" (click)="goToGrades(s.id)">
+                            Show Grades
+                        </button>
+                        <button class="btn btn-sm btn-warning mx-1" (click)="goToUpdate(s.id)">
+                            Update
+                        </button>
+
+                        <button class="btn btn-sm btn-danger" (click)="deleteStudent(s.id)">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

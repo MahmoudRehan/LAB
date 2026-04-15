@@ -1,0 +1,14 @@
+<div class="container mt-4">
+
+    <h3>Add Student</h3>
+    
+    <input [(ngModel)]="student.id" type="number" class="form-control mb-2" placeholder="Student ID" />
+    <input [(ngModel)]="student.firstName" class="form-control mb-2" placeholder="First Name" />
+    <input [(ngModel)]="student.lastName" class="form-control mb-2" placeholder="Last Name" />
+    <input [(ngModel)]="student.address" class="form-control mb-2" placeholder="Address" />
+    <input [(ngModel)]="student.age" type="number" class="form-control mb-2" placeholder="Age" />
+    <input [(ngModel)]="student.departmentId" type="number" class="form-control mb-2" placeholder="Department Id" />
+
+    <button class="btn btn-success" (click)="save()">Save</button>
+
+</div>
